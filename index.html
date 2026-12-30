@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gyroid Generator</title>
+    <meta name="description" content="Design gyroid and other repeating lattices with real wall thickness and download a closed STL for 3D printing." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23056b4f'/%3E%3Cpath d='M4 11c8-9 8 9 16 0 4-4 6-3 8-1M4 23c8-9 8 9 16 0 4-4 6-3 8-1' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" />
+  </head>
+  <body>
+    <section id="stage">
+      <div id="view" role="img" aria-label="3D preview of the lattice. Drag to turn, scroll or pinch to zoom."></div>
+      <div id="title"><h1>Gyroid Generator</h1><p>Lattices with real wall thickness, ready to 3D print.</p></div>
+      <dl id="stats"></dl>
+      <p id="busy" role="status"></p>
+    </section>
+    <form id="panel">
+      <fieldset>
+        <legend>Pattern</legend>
+        <label>Surface <select id="surface"></select></label>
+        <label id="eqRow" hidden>Equation in x, y, z <input id="equation" value="sin(x)cos(y) + sin(y)cos(z) + sin(z)cos(x)" autocapitalize="off" spellcheck="false" /></label>
+        <label>Changes toward the top into <select id="blend"></select></label>
+        <label>Repeat every, mm <input id="cell" type="number" min="1" step="any" value="15" inputmode="decimal" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Solid part</legend>
+        <div class="pair" role="radiogroup" aria-label="Style">
+          <label><input type="radio" name="style" value="wall" checked /> Thin wall</label>
+          <label><input type="radio" name="style" value="strut" /> Struts</label>
+        </div>
+        <div class="row" id="wallRow">
+          <label>Bottom wall, mm <input id="wall0" type="number" min="0.1" step="any" value="1.6" inputmode="decimal" /></label>
+          <label>Top wall, mm <input id="wall1" type="number" min="0.1" step="any" value="1.6" inputmode="decimal" /></label>
+        </div>
+        <label id="fillRow" hidden>Solid fraction, % <input id="fill" type="number" min="5" max="95" step="any" value="35" inputmode="decimal" /></label>
+      </fieldset>
+      <fieldset>
+        <legend>Outside shape</legend>
+        <label>Shape <select id="shape"><option value="box">Box</option><option value="sphere">Sphere</option><option value="cylinder">Cylinder</option><option value="octahedron">Octahedron</option></select></label>
+        <div class="row">
+          <label>Wide, mm <input id="sx" type="number" min="1" step="any" value="45" inputmode="decimal" /></label>
+          <label>Deep, mm <input id="sy" type="number" min="1" step="any" value="45" inputmode="decimal" /></label>
+          <label>Tall, mm <input id="sz" type="number" min="1" step="any" value="45" inputmode="decimal" /></label>
+        </div>
+      </fieldset>
+      <p id="note" hidden></p>
+      <button id="save">Download STL</button>
+      <p class="small">The download is finer than the preview. Built by <a href="https://github.com/jeffers97">Abdullah Jeffers</a>. <a href="https://github.com/jeffers97/gyroid-generator">Code and method</a></p>
+    </form>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
